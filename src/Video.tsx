@@ -107,7 +107,7 @@ const Scene3D:React.FC=()=>{
   <Tree x={-4.2} s={1.25}/><Tree x={4.3} s={1.45}/><Tree x={-.2} s={.8}/><Coop/>
   <Bush x={1.7} z={.25} s={1.1}/><Bush x={-3.3} z={.5} s={.95}/><Bush x={3.6} z={.4} s={1.2}/>
   <Cat x={cx} run={run} shock={shock} sniff={sniff} roll={roll}/>
-  {f>=118&&<Chicken x={hx} run={chase} smug={f>=270}/>}
+  {f>=98&&<Chicken x={hx} run={chase} smug={f>=270}/>}
   {Array.from({length:8},(_,i)=><mesh key={i} position={[-3.8+i*1.1,-.99,.7]} rotation={[0,0,i%2?-.2:.2]}><capsuleGeometry args={[.025,.25,3,6]}/><Mat color="#d5e99a"/></mesh>)}
  </ThreeCanvas>;
 };
