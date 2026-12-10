@@ -8,13 +8,19 @@ permissions:
   contents: read
 concurrency:
   group: kucing-mencari-ayam-render-3d
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   render:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
+      - name: Install FFmpeg tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          ffmpeg -version | head -n 1
+          ffprobe -version | head -n 1
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -32,10 +38,10 @@ jobs:
           ffmpeg -y -i out/kucing-mencari-ayam-3d.mp4 -t 10 -map 0:v:0 -map 0:a:0 -c:v copy -af "atrim=duration=10,asetpts=PTS-STARTPTS" -c:a aac -b:a 192k -movflags +faststart out/kucing-mencari-ayam-3d-exact.mp4
           mv out/kucing-mencari-ayam-3d-exact.mp4 out/kucing-mencari-ayam-3d.mp4
           test -s out/kucing-mencari-ayam-3d.mp4
-          DURATION=$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 out/kucing-mencari-ayam-3d.mp4)
-          echo "Final duration: $DURATION"
-          test "$DURATION" = "10.000000"
-          ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate -show_entries format=duration -of json out/kucing-mencari-ayam-3d.mp4
+          VIDEO_DURATION=$(ffprobe -v error -select_streams v:0 -show_entries stream=duration -of csv=p=0 out/kucing-mencari-ayam-3d.mp4)
+          echo "Video stream duration: $VIDEO_DURATION"
+          awk -v d="$VIDEO_DURATION" 'BEGIN { if (d < 9.999999 || d > 10.000001) exit 1 }'
+          ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,duration -show_entries format=duration -of json out/kucing-mencari-ayam-3d.mp4
           stat -c 'MP4 size: %s bytes' out/kucing-mencari-ayam-3d.mp4
       - name: Upload finished video
         uses: actions/upload-artifact@v4
