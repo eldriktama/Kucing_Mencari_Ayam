@@ -1,0 +1,1 @@
+3D Remotion rebuild — corrected ThreeCanvas JSX and animation expression.
