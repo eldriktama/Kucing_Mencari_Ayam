@@ -1,0 +1,42 @@
+name: Render Kucing Mencari Ayam
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "scripts/**"
+      - "package.json"
+      - ".github/workflows/render.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Install dependencies
+        run: npm install
+      - name: Generate original soundtrack and effects
+        run: npm run build:audio
+      - name: Install Remotion browser
+        run: npx remotion browser install
+      - name: Render MP4
+        run: npx remotion render src/index.tsx KucingMencariAyam out/kucing-mencari-ayam.mp4 --codec=h264
+      - name: Upload MP4 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: kucing-mencari-ayam-mp4
+          path: out/kucing-mencari-ayam.mp4
+          if-no-files-found: error
+          retention-days: 14
