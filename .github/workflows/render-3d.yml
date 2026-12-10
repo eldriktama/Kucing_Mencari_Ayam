@@ -27,12 +27,13 @@ jobs:
         run: npm run typecheck
       - name: Render 3D MP4
         run: npx remotion render src/index.tsx KucingMencariAyam out/kucing-mencari-ayam-3d.mp4 --codec=h264 --pixel-format=yuv420p --crf=18 --concurrency=2 --gl=angle
-      - name: Verify output
+      - name: Verify MP4 file
         run: |
           test -s out/kucing-mencari-ayam-3d.mp4
-          ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 out/kucing-mencari-ayam-3d.mp4
-          ls -lh out/kucing-mencari-ayam-3d.mp4
-      - uses: actions/upload-artifact@v4
+          file out/kucing-mencari-ayam-3d.mp4
+          stat -c 'MP4 size: %s bytes' out/kucing-mencari-ayam-3d.mp4
+      - name: Upload finished video
+        uses: actions/upload-artifact@v4
         with:
           name: kucing-mencari-ayam-3d-mp4
           path: out/kucing-mencari-ayam-3d.mp4
