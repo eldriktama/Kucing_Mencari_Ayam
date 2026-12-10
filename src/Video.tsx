@@ -7,7 +7,7 @@ const I=(f:number,a:number,b:number,x:number,y:number)=>interpolate(f,[a,b],[x,y
 const E=(f:number,a:number,b:number,x:number,y:number)=>interpolate(f,[a,b],[x,y],{...C,easing:Easing.inOut(Easing.cubic)});
 const V=(x:number,y:number,z:number)=>new THREE.Vector3(x,y,z);
 const curve=(p:THREE.Vector3[],r:number)=>new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p),20,r,7,false);
-const Mat:React.FC<any>=p=><meshStandardMaterial roughness={.82} {...p}/>;
+const Mat:React.FC<any>=p=><meshStandardMaterial roughness={.97} {...p}/>;
 
 const Leg:React.FC<{x:number;z:number;phase:number;run:boolean}> = ({x,z,phase,run})=>{
  const f=useCurrentFrame(),s=run?Math.sin(f*.58+phase)*.72:Math.sin(f*.12+phase)*.025;
@@ -22,7 +22,7 @@ const Cat:React.FC<{x:number;run:boolean;shock:boolean;sniff:boolean;roll:number
  const f=useCurrentFrame(),bob=run?Math.abs(Math.sin(f*.58))*.18:sniff?Math.sin(f*.32)*.035:Math.sin(f*.12)*.025;
  const tilt=run?Math.sin(f*.58)*.11:sniff ? .08 : 0,headTilt=shock?-.16:sniff?.22:run?Math.sin(f*.58+.8)*.08:0;
  const blink=f%113<5||(f+37)%167<4,tail=Math.sin(f*.18)*.42+(run?Math.sin(f*.58)*.28:0);
- return <group position={[x,roll?-.5+bob:.02+bob,0]} rotation={[0,0,roll||tilt]}>
+ return <group position={[x,.02+bob,0]} rotation={[0,0,roll||tilt]}>
   <mesh position={[0,.92,0]} scale={[.72,.83,.48]} castShadow><sphereGeometry args={[1,32,24]}/><Mat color="#e98636"/></mesh>
   <mesh position={[0,.84,.39]} scale={[.48,.64,.12]}><sphereGeometry args={[1,28,20]}/><Mat color="#ffe0b4"/></mesh>
   <group position={[0,1.75,.08]} rotation={[0,0,headTilt]}>
@@ -92,11 +92,11 @@ const Coop=()=> <group position={[2.7,-.9,-2.4]}>
 
 const Scene3D:React.FC=()=>{
  const f=useCurrentFrame(),{width,height}=useVideoConfig();
- const cx=f<62?E(f,0,62,-4.1,-.85):f<205?-.85:E(f,205,275,-.85,1.35);
- const hx=f<118?2.15:f<205?E(f,118,205,2.15,1.25):E(f,205,285,1.25,2.4);
- const cam=f<210?0:E(f,210,290,0,.45),roll=f>=260?E(f,260,290,0,Math.PI*3):0;
- const run=f<62||(f>=205&&f<260),chase=f>=120,shock=f>=120&&f<160,sniff=f>=62&&f<118;
- return <ThreeCanvas width={width} height={height} camera={{position:[cam,2.6,12],fov:43}} shadows gl={{antialias:true,alpha:false}} style={{position:'absolute',inset:0}}>
+ const cx=f<44?E(f,0,44,-2.9,-.55):f<205?-.55:E(f,205,275,-.55,.9);
+ const hx=f<98?2.0:f<205?E(f,98,205,2.0,1.1):E(f,205,285,1.1,1.85);
+ const cam=f<210?0:E(f,210,290,0,.25),roll=f>=260?E(f,260,290,0,Math.PI*1.65):0;
+ const run=f<44||(f>=150&&f<276),chase=f>=98,shock=f>=98&&f<124,sniff=f>=44&&f<98;
+ return <ThreeCanvas width={width} height={height} camera={{position:[cam,2.9,9.5],fov:43}} shadows gl={{antialias:true,alpha:false}} style={{position:'absolute',inset:0}}>
   <color attach="background" args={['#a9dff0']}/><fog attach="fog" args={['#a9dff0',13,27]}/>
   <ambientLight intensity={1.1}/><hemisphereLight args={['#e9f8ff','#6d9850',1.05]}/>
   <directionalLight castShadow position={[-5,9,7]} intensity={2.2} shadow-mapSize-width={1024} shadow-mapSize-height={1024}/>
@@ -120,9 +120,9 @@ const Caption:React.FC<{text:string;from:number;to:number;size?:number;sub?:stri
  {text}{sub&&<div style={{marginTop:18,fontSize:31,letterSpacing:4,color:'#fff3c8',WebkitTextStroke:'1px #77432b',textShadow:'0 3px 0 #a64b2d'}}>{sub}</div>}</div>;
 };
 const FX:React.FC=()=>{
- const f=useCurrentFrame(),impact=f>=120&&f<142,tumble=f>=260&&f<285;
+ const f=useCurrentFrame(),impact=f>=98&&f<104,tumble=f>=260&&f<285;
  return <AbsoluteFill style={{pointerEvents:'none',overflow:'hidden'}}>
-  {impact&&<div style={{position:'absolute',inset:0,background:'#fff6c8',opacity:Math.max(0,1-(f-120)/12)*.55}}/>}
+  {impact&&<div style={{position:'absolute',inset:0,background:'#fff6c8',opacity:Math.max(0,1-(f-98)/6)*.28}}/>}
   {tumble&&Array.from({length:14},(_,i)=><div key={i} style={{position:'absolute',left:`${25+i*4.5}%`,top:`${40+(i%4)*9}%`,width:9,height:70,background:'#fff7df',borderRadius:20,transform:`rotate(${i*31}deg)`,opacity:.8}}/>)}
   {f>=62&&f<118&&<div style={{position:'absolute',left:'48%',top:'43%',fontSize:78,fontWeight:1000,color:'#fff6d8',textShadow:'0 5px 0 #ad6238'}}>?!</div>}
   <div style={{position:'absolute',bottom:42,left:40,right:40,height:9,borderRadius:20,background:'#ffffff70'}}><div style={{height:'100%',width:`${f/3}%`,borderRadius:20,background:'#fff2cf'}}/></div>
@@ -132,11 +132,11 @@ export const KucingMencariAyam:React.FC=()=>{
  return <AbsoluteFill style={{background:'#a9dff0',overflow:'hidden'}}>
   <Scene3D/>
   <div style={{position:'absolute',top:48,left:38,right:38,display:'flex',justifyContent:'space-between',fontFamily:'system-ui,sans-serif',fontSize:22,fontWeight:900,letterSpacing:3,color:'#fff9e9',textShadow:'0 2px 8px #355c4b'}}><span>🐾 CERITA KONYOL</span><span>01 / 01</span></div>
-  <Caption text="AYAMNYA MANA?!" from={3} to={58} size={92} sub="OPERASI PENCARIAN DIMULAI"/>
-  <Caption text="SNIFF... SNIFF..." from={67} to={116} size={76} sub="JEJAKNYA MASIH HANGAT"/>
-  <Caption text="KETEMU!" from={122} to={165} size={112} sub="EH, DIA MALAH KABUR!"/>
-  <Caption text="TANGKAP DIA!" from={170} to={224} size={88}/>
-  <Caption text="MALAH DIKEJAR AYAM!" from={265} to={299} size={65} sub="MISI GAGAL TOTAL"/>
+  <Caption text="DI MANA AYAMNYA?!" from={2} to={43} size={84} sub="MISI DIMULAI!"/>
+  <Caption text="SNIFF... SNIFF..." from={48} to={94} size={72} sub="BAUNYA DARI SANA!"/>
+  <Caption text="KETEMU!!" from={101} to={145} size={112} sub="LAH, KOK KABUR?!"/>
+  <Caption text="TANGKAP DIA!" from={154} to={222} size={88}/>
+  <Caption text="KOK AYAMNYA NGEJAR?!" from={263} to={299} size={60} sub="MISI GAGAL TOTAL"/>
   <FX/><Audio src={staticFile('mix.wav')} volume={1}/>
  </AbsoluteFill>;
 };
