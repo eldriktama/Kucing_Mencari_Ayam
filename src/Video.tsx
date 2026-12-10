@@ -20,17 +20,17 @@ const Leg:React.FC<{x:number;z:number;phase:number;run:boolean}> = ({x,z,phase,r
 
 const Cat:React.FC<{x:number;run:boolean;shock:boolean;sniff:boolean;roll:number}> = ({x,run,shock,sniff,roll})=>{
  const f=useCurrentFrame(),bob=run?Math.abs(Math.sin(f*.58))*.18:sniff?Math.sin(f*.32)*.035:Math.sin(f*.12)*.025;
- const tilt=run?Math.sin(f*.58)*.11:sniff?.08:0,headTilt=shock?-.16:sniff?.22:run?Math.sin(f*.58+.8)*.08:0;
+ const tilt=run?Math.sin(f*.58)*.11:sniff ? .08 : 0,headTilt=shock?-.16:sniff?.22:run?Math.sin(f*.58+.8)*.08:0;
  const blink=f%113<5||(f+37)%167<4,tail=Math.sin(f*.18)*.42+(run?Math.sin(f*.58)*.28:0);
  return <group position={[x,roll?-.5+bob:.02+bob,0]} rotation={[0,0,roll||tilt]}>
   <mesh position={[0,.92,0]} scale={[.72,.83,.48]} castShadow><sphereGeometry args={[1,32,24]}/><Mat color="#e98636"/></mesh>
   <mesh position={[0,.84,.39]} scale={[.48,.64,.12]}><sphereGeometry args={[1,28,20]}/><Mat color="#ffe0b4"/></mesh>
   <group position={[0,1.75,.08]} rotation={[0,0,headTilt]}>
    <mesh scale={[.72,.66,.58]} castShadow><sphereGeometry args={[1,40,32]}/><Mat color="#f0933e"/></mesh>
-   {[-1,1].map(s=><g key={s} transform={undefined}>
+   {[-1,1].map(s=><group key={s}>
     <mesh position={[s*.48,.53,0]} rotation={[0,0,-s*.22]}><coneGeometry args={[.25,.66,5]}/><Mat color="#df742d"/></mesh>
     <mesh position={[s*.48,.53,.16]} rotation={[0,0,-s*.22]} scale={[.58,.72,.35]}><coneGeometry args={[.22,.56,5]}/><Mat color="#f5b0a0"/></mesh>
-   </g>)}
+   </group>)}
    {[-1,1].map(s=><group key={s} position={[s*.29,.06,.48]}>
     <mesh scale={[.13,blink?.025:.19,.07]}><sphereGeometry args={[1,24,18]}/><Mat color="#fffdf2"/></mesh>
     {!blink&&<mesh position={[.025,.005,.063]} scale={[.068,.115,.035]}><sphereGeometry args={[1,20,16]}/><Mat color="#37241c"/></mesh>}
