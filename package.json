@@ -1,19 +1,6 @@
 {
-  "name": "kucing-mencari-ayam",
-  "version": "1.0.1",
-  "private": true,
-  "scripts": {
-    "build:audio": "node scripts/make-audio.mjs",
-    "render": "remotion render src/index.tsx KucingMencariAyam out/kucing-mencari-ayam.mp4 --codec=h264"
-  },
-  "dependencies": {
-    "@remotion/cli": "4.0.315",
-    "remotion": "4.0.315",
-    "react": "19.1.0",
-    "react-dom": "19.1.0"
-  },
-  "devDependencies": {
-    "@types/react": "19.1.8",
-    "typescript": "5.8.3"
-  }
+  "name":"kucing-mencari-ayam","version":"2.0.0","private":true,
+  "scripts":{"build:audio":"node scripts/make-audio.mjs","typecheck":"tsc --noEmit","render":"remotion render src/index.tsx KucingMencariAyam out/kucing-mencari-ayam.mp4 --codec=h264 --pixel-format=yuv420p --crf=18 --concurrency=2"},
+  "dependencies":{"@remotion/cli":"4.0.315","@remotion/three":"4.0.315","@react-three/fiber":"9.1.2","three":"0.176.0","remotion":"4.0.315","react":"19.1.0","react-dom":"19.1.0"},
+  "devDependencies":{"@types/react":"19.1.8","@types/three":"0.176.0","typescript":"5.8.3"}
 }
