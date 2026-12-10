@@ -27,10 +27,15 @@ jobs:
         run: npm run typecheck
       - name: Render 3D MP4
         run: npx remotion render src/index.tsx KucingMencariAyam out/kucing-mencari-ayam-3d.mp4 --codec=h264 --pixel-format=yuv420p --crf=18 --concurrency=2 --gl=angle
-      - name: Verify MP4 file
+      - name: Trim and verify exact 10-second delivery
         run: |
+          ffmpeg -y -i out/kucing-mencari-ayam-3d.mp4 -t 10 -map 0:v:0 -map 0:a:0 -c:v copy -af "atrim=duration=10,asetpts=PTS-STARTPTS" -c:a aac -b:a 192k -movflags +faststart out/kucing-mencari-ayam-3d-exact.mp4
+          mv out/kucing-mencari-ayam-3d-exact.mp4 out/kucing-mencari-ayam-3d.mp4
           test -s out/kucing-mencari-ayam-3d.mp4
-          file out/kucing-mencari-ayam-3d.mp4
+          DURATION=$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 out/kucing-mencari-ayam-3d.mp4)
+          echo "Final duration: $DURATION"
+          test "$DURATION" = "10.000000"
+          ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate -show_entries format=duration -of json out/kucing-mencari-ayam-3d.mp4
           stat -c 'MP4 size: %s bytes' out/kucing-mencari-ayam-3d.mp4
       - name: Upload finished video
         uses: actions/upload-artifact@v4
