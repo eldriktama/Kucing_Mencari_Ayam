@@ -94,9 +94,12 @@ const Scene3D:React.FC=()=>{
  const f=useCurrentFrame(),{width,height}=useVideoConfig();
  const cx=f<44?E(f,0,44,-2.9,-.55):f<205?-.55:E(f,205,275,-.55,.9);
  const hx=f<98?2.0:f<205?E(f,98,205,2.0,1.1):E(f,205,285,1.1,1.85);
- const cam=f<210?0:E(f,210,290,0,.25),roll=f>=260?E(f,260,290,0,Math.PI*1.65):0;
+ const cam=f<44?E(f,0,44,-.45,0):f<210?0:E(f,210,290,0,.32),roll=f>=260?E(f,260,290,0,Math.PI*1.65):0;
+ const cameraY=f<44?E(f,0,44,1.95,2.35):f<98?E(f,44,98,2.35,2.05):f<150?E(f,98,150,2.05,2.55):f<260?E(f,150,260,2.55,2.1):2.1;
+ const cameraZ=f<98?E(f,0,98,8.9,9.3):f<260?E(f,98,260,9.3,8.5):E(f,260,299,8.5,8.9);
+ const cameraFov=f<98?E(f,0,98,39,42):f<260?E(f,98,260,42,38):E(f,260,299,38,40);
  const run=f<44||(f>=150&&f<276),chase=f>=98,shock=f>=98&&f<124,sniff=f>=44&&f<98;
- return <ThreeCanvas width={width} height={height} camera={{position:[cam,2.9,9.5],fov:43}} shadows gl={{antialias:true,alpha:false}} style={{position:'absolute',inset:0}}>
+ return <ThreeCanvas width={width} height={height} camera={{position:[cam,cameraY,cameraZ],fov:cameraFov}} shadows gl={{antialias:true,alpha:false}} style={{position:'absolute',inset:0}}>
   <color attach="background" args={['#a9dff0']}/><fog attach="fog" args={['#a9dff0',13,27]}/>
   <ambientLight intensity={1.1}/><hemisphereLight args={['#e9f8ff','#6d9850',1.05]}/>
   <directionalLight castShadow position={[-5,9,7]} intensity={2.2} shadow-mapSize-width={1024} shadow-mapSize-height={1024}/>
