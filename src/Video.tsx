@@ -2,6 +2,7 @@ import React from 'react';
 import {ThreeCanvas} from '@remotion/three';
 import {AbsoluteFill,Audio,Easing,interpolate,spring,staticFile,useCurrentFrame,useVideoConfig} from 'remotion';
 import * as THREE from 'three';
+import {useFrame,useThree} from '@react-three/fiber';
 const C={extrapolateLeft:'clamp' as const,extrapolateRight:'clamp' as const};
 const I=(f:number,a:number,b:number,x:number,y:number)=>interpolate(f,[a,b],[x,y],C);
 const E=(f:number,a:number,b:number,x:number,y:number)=>interpolate(f,[a,b],[x,y],{...C,easing:Easing.inOut(Easing.cubic)});
@@ -90,17 +91,23 @@ const Coop=()=> <group position={[2.7,-.9,-2.4]}>
  <mesh position={[-.62,1.55,.72]}><boxGeometry args={[.48,.48,.08]}/><Mat color="#fff0c9"/></mesh>
  </group>;
 
+const CameraAim:React.FC=()=>{
+ const {camera}=useThree();
+ useFrame(()=>{camera.lookAt(0,.52,0);});
+ return null;
+};
+
 const Scene3D:React.FC=()=>{
  const f=useCurrentFrame(),{width,height}=useVideoConfig();
  const cx=f<44?E(f,0,44,-2.9,-.55):f<205?-.55:E(f,205,275,-.55,.9);
  const hx=f<98?1.05:f<205?E(f,98,205,1.05,.72):E(f,205,285,.72,1.0);
  const cam=f<44?E(f,0,44,-.45,0):f<210?0:E(f,210,290,0,.32),roll=f>=260?E(f,260,290,0,Math.PI*1.65):0;
  const cameraY=f<44?E(f,0,44,2.85,3.05):f<98?E(f,44,98,3.05,2.8):f<150?E(f,98,150,2.8,3.15):f<260?E(f,150,260,3.15,2.85):2.85;
- const cameraZ=f<98?E(f,0,98,8.9,9.3):f<260?E(f,98,260,9.3,8.5):E(f,260,299,8.5,8.9);
- const cameraFov=f<98?E(f,0,98,48,50):f<260?E(f,98,260,50,46):E(f,260,299,46,48);
+ const cameraZ=f<98?E(f,0,98,8.2,8.4):f<260?E(f,98,260,8.4,7.9):E(f,260,299,7.9,8.2);
+ const cameraFov=f<98?E(f,0,98,44,45):f<260?E(f,98,260,45,43):E(f,260,299,43,44);
  const run=f<44||(f>=150&&f<276),chase=f>=98,shock=f>=98&&f<124,sniff=f>=44&&f<98;
  return <ThreeCanvas width={width} height={height} camera={{position:[cam,cameraY,cameraZ],fov:cameraFov}} shadows gl={{antialias:true,alpha:false}} style={{position:'absolute',inset:0}}>
-  <color attach="background" args={['#a9dff0']}/><fog attach="fog" args={['#a9dff0',13,27]}/>
+  <CameraAim/><color attach="background" args={['#a9dff0']}/><fog attach="fog" args={['#a9dff0',13,27]}/>
   <ambientLight intensity={1.1}/><hemisphereLight args={['#e9f8ff','#6d9850',1.05]}/>
   <directionalLight castShadow position={[-5,9,7]} intensity={2.2} shadow-mapSize-width={1024} shadow-mapSize-height={1024}/>
   <directionalLight position={[5,4,-4]} intensity={.65} color="#ffd6a0"/>
