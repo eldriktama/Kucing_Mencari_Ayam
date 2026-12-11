@@ -19,10 +19,10 @@ const Leg:React.FC<{x:number;z:number;phase:number;run:boolean}> = ({x,z,phase,r
 };
 
 const Cat:React.FC<{x:number;run:boolean;shock:boolean;sniff:boolean;roll:number}> = ({x,run,shock,sniff,roll})=>{
- const f=useCurrentFrame(),bob=run?Math.abs(Math.sin(f*.58))*.18:sniff?Math.sin(f*.32)*.035:Math.sin(f*.12)*.025;
+ const f=useCurrentFrame(),bob=run?Math.abs(Math.sin(f*.58))*.10:sniff?Math.sin(f*.32)*.035:Math.sin(f*.12)*.025;
  const tilt=run?Math.sin(f*.58)*.11:sniff ? .08 : 0,headTilt=shock?-.16:sniff?.22:run?Math.sin(f*.58+.8)*.08:0;
  const blink=f%113<5||(f+37)%167<4,tail=Math.sin(f*.18)*.42+(run?Math.sin(f*.58)*.28:0);
- return <group position={[x,.02+bob,0]} rotation={[0,0,roll||tilt]}>
+ return <group position={[x,-.96+bob,0]} rotation={[0,0,roll||tilt]}>
   <mesh position={[0,.92,0]} scale={[.72,.83,.48]} castShadow><sphereGeometry args={[1,32,24]}/><Mat color="#e98636"/></mesh>
   <mesh position={[0,.84,.39]} scale={[.48,.64,.12]}><sphereGeometry args={[1,28,20]}/><Mat color="#ffe0b4"/></mesh>
   <group position={[0,1.75,.08]} rotation={[0,0,headTilt]}>
@@ -54,8 +54,8 @@ const Cat:React.FC<{x:number;run:boolean;shock:boolean;sniff:boolean;roll:number
 };
 
 const Chicken:React.FC<{x:number;run:boolean;smug:boolean}> = ({x,run,smug})=>{
- const f=useCurrentFrame(),hop=run?Math.abs(Math.sin(f*.72))*.2:Math.sin(f*.13)*.025,flap=run?Math.sin(f*.72)*.7:0,leg=run?Math.sin(f*.72)*.65:0;
- return <group position={[x,hop,-.15]} rotation={[0,0,run?Math.sin(f*.72)*.07:0]}>
+ const f=useCurrentFrame(),hop=run?Math.abs(Math.sin(f*.72))*.12:Math.sin(f*.13)*.025,flap=run?Math.sin(f*.72)*.7:0,leg=run?Math.sin(f*.72)*.65:0;
+ return <group position={[x,hop-.89,-.15]} rotation={[0,0,run?Math.sin(f*.72)*.07:0]}>
   <mesh position={[0,.9,0]} scale={[.62,.73,.5]} castShadow><sphereGeometry args={[1,32,24]}/><Mat color="#fff4df"/></mesh>
   <mesh position={[-.2,.78,.38]} scale={[.36,.45,.13]} rotation={[0,0,-.25]}><sphereGeometry args={[1,24,18]}/><Mat color="#e9dcc4"/></mesh>
   <group position={[.1,1.55,.06]}>
