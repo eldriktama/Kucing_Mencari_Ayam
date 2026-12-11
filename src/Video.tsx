@@ -99,12 +99,12 @@ const CameraAim:React.FC=()=>{
 
 const Scene3D:React.FC=()=>{
  const f=useCurrentFrame(),{width,height}=useVideoConfig();
- const cx=f<44?E(f,0,44,-2.9,-.55):f<205?-.55:E(f,205,275,-.55,.9);
- const hx=f<98?1.05:f<205?E(f,98,205,1.05,.72):E(f,205,285,.72,1.0);
- const cam=f<44?E(f,0,44,-.45,0):f<210?0:E(f,210,290,0,.32),roll=f>=260?E(f,260,290,0,Math.PI*1.65):0;
+ const cx=f<44?E(f,0,44,-1.05,-.55):f<205?-.55:E(f,205,275,-.55,.32);
+ const hx=f<98?.82:f<205?E(f,98,205,.82,.72):E(f,205,285,.72,.92);
+ const cam=f<44?E(f,0,44,-.12,0):f<210?0:E(f,210,290,0,.12),roll=f>=260?E(f,260,290,0,.16):0;
  const cameraY=f<44?E(f,0,44,2.85,3.05):f<98?E(f,44,98,3.05,2.8):f<150?E(f,98,150,2.8,3.15):f<260?E(f,150,260,3.15,2.85):2.85;
- const cameraZ=f<98?E(f,0,98,8.2,8.4):f<260?E(f,98,260,8.4,7.9):E(f,260,299,7.9,8.2);
- const cameraFov=f<98?E(f,0,98,44,45):f<260?E(f,98,260,45,43):E(f,260,299,43,44);
+ const cameraZ=f<98?E(f,0,98,7.6,7.8):f<260?E(f,98,260,7.8,7.45):E(f,260,299,7.45,7.6);
+ const cameraFov=f<98?E(f,0,98,49,50):f<260?E(f,98,260,50,48):E(f,260,299,48,49);
  const run=f<44||(f>=150&&f<276),chase=f>=98,shock=f>=98&&f<124,sniff=f>=44&&f<98;
  return <ThreeCanvas width={width} height={height} camera={{position:[cam,cameraY,cameraZ],fov:cameraFov}} shadows gl={{antialias:true,alpha:false}} style={{position:'absolute',inset:0}}>
   <CameraAim/><color attach="background" args={['#a9dff0']}/><fog attach="fog" args={['#a9dff0',13,27]}/>
@@ -114,11 +114,11 @@ const Scene3D:React.FC=()=>{
   <mesh rotation={[-Math.PI/2,0,0]} position={[0,-1.05,0]} receiveShadow><planeGeometry args={[100,100]}/><meshStandardMaterial color="#70b957" roughness={1}/></mesh>
   <mesh position={[0,-.95,-4]} scale={[12,2.6,1]}><sphereGeometry args={[1,24,16]}/><Mat color="#83c875"/></mesh>
   <mesh position={[-4,-.85,-5]} scale={[5,2.1,1]}><sphereGeometry args={[1,20,14]}/><Mat color="#a1d58b"/></mesh>
-  <Tree x={-4.2} s={1.25}/><Tree x={4.3} s={1.45}/><Tree x={-.2} s={.8}/><Coop/>
-  <Bush x={1.7} z={.25} s={1.1}/><Bush x={-3.3} z={.5} s={.95}/><Bush x={3.6} z={.4} s={1.2}/>
+  <Tree x={-2.15} s={1.05}/><Tree x={2.15} s={1.1}/><Tree x={-.15} s={.68}/><Coop/>
+  <Bush x={1.35} z={.25} s={.78}/><Bush x={-1.45} z={.5} s={.72}/><Bush x={2.0} z={.4} s={.8}/>
   <Cat x={cx} run={run} shock={shock} sniff={sniff} roll={roll}/>
   {f>=98&&<Chicken x={hx} run={chase} smug={f>=270}/>}
-  {Array.from({length:8},(_,i)=><mesh key={i} position={[-3.8+i*1.1,-.99,.7]} rotation={[0,0,i%2?-.2:.2]}><capsuleGeometry args={[.025,.25,3,6]}/><Mat color="#d5e99a"/></mesh>)}
+  {Array.from({length:6},(_,i)=><mesh key={i} position={[-1.65+i*.66,-.99,.7]} rotation={[0,0,i%2?-.2:.2]}><capsuleGeometry args={[.025,.25,3,6]}/><Mat color="#d5e99a"/></mesh>)}
  </ThreeCanvas>;
 };
 
